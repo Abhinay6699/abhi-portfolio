@@ -1,0 +1,55 @@
+/* SVG line drawing. Elements marked .d have pathLength=1 so one rule animates every shape. */
+.viz { width: 100%; height: auto; overflow: visible; }
+.viz .d { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.viz .d.g { stroke: var(--gold); stroke-width: 1.4; }
+.viz .d.f { opacity: 0.5; }
+.viz .d.dash { stroke-dasharray: 0.02 0.02; }
+.viz .dot-g { fill: var(--gold); }
+.viz .dot-i { fill: var(--ink); }
+.viz .mark { fill: var(--gold); opacity: 0.85; }
+.viz .cellOn { fill: rgba(198, 166, 107, 0.55); stroke: none; }
+.viz .cellOff { fill: rgba(242, 239, 232, 0.07); }
+.viz .t { font: 600 11px var(--sans); letter-spacing: 0.08em; fill: var(--ink); }
+.viz .t.mut { fill: var(--ink2); font-size: 10px; letter-spacing: 0.14em; }
+
+.js .viz .d { stroke-dashoffset: 1; }
+.js .viz .t, .js .viz .dot-g, .js .viz .dot-i, .js .viz .mark, .js .viz .cellOn, .js .viz .cellOff { opacity: 0; }
+.js .viz.is-drawn .t, .js .viz.is-drawn .dot-g, .js .viz.is-drawn .dot-i, .js .viz.is-drawn .mark, .js .viz.is-drawn .cellOn, .js .viz.is-drawn .cellOff,
+.js .is-drawn .viz .t, .js .is-drawn .viz .dot-g, .js .is-drawn .viz .dot-i, .js .is-drawn .viz .mark, .js .is-drawn .viz .cellOn, .js .is-drawn .viz .cellOff { opacity: 1; transition: opacity 0.8s 0.9s; }
+.js .viz.is-drawn .mark, .js .is-drawn .viz .mark { opacity: 0.85; }
+.js .viz.is-drawn .d, .js .is-drawn .viz .d { animation: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+.js .viz.is-drawn .d:nth-child(2n), .js .is-drawn .viz .d:nth-child(2n) { animation-delay: 0.12s; }
+.js .viz.is-drawn .d:nth-child(3n), .js .is-drawn .viz .d:nth-child(3n) { animation-delay: 0.24s; }
+.js .viz.is-drawn .d:nth-child(5n), .js .is-drawn .viz .d:nth-child(5n) { animation-delay: 0.36s; }
+.js .viz.is-drawn .d.f, .js .is-drawn .viz .d.f { animation-name: draw-faint; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes draw-faint { to { stroke-dashoffset: 0; } }
+
+/* Small screens: keep diagram labels legible */
+@media (max-width: 600px) {
+  .viz .t { font-size: 12.5px; }
+  .viz .t.mut { font-size: 11px; }
+}
+
+/* If the app script fails after boot, show everything rather than leave it hidden */
+.js-failed .line-in, .js-failed .hero-reveal, .js-failed .eyebrow, .js-failed .scroll-hint, .js-failed .nav { transform: none !important; opacity: 1 !important; }
+.js-failed .viz .d { stroke-dashoffset: 0 !important; }
+.js-failed .viz .t, .js-failed .viz .dot-g, .js-failed .viz .dot-i, .js-failed .viz .cellOn, .js-failed .viz .cellOff { opacity: 1 !important; }
+
+/* Gentle hover: panels lift, drawings brighten */
+.panel:hover .viz .d:not(.f), .panel:focus-visible .viz .d:not(.f) { stroke: var(--gold); transition: stroke 0.5s; }
+
+/* Reduced motion: everything is visible and static, content stays in normal flow */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .js .viz .d { stroke-dashoffset: 0; }
+  .js .viz .t, .js .viz .dot-g, .js .viz .dot-i, .js .viz .cellOn, .js .viz .cellOff { opacity: 1; }
+  .js .viz .mark { opacity: 0.85; }
+  .js .preloader { display: none; }
+  .tl-item { opacity: 1; }
+  .tl-n { color: var(--gold); }
+}
+
+/* Neutralize the previous gold-tinted illustration fills for the monochrome palette. */
+.viz .cellOn { fill: rgba(230,230,225,.55); }
+.viz .cellOff { fill: rgba(243,243,240,.07); }
