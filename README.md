@@ -47,21 +47,6 @@ URL flags for testing: `?fx=static` forces the static symbol, `?fx=full` disable
 
 `node scripts/qa.mjs [url] [outdir]` (five viewports: console, network, overflow, fonts, screenshots, paint metrics) and `node scripts/qa2.mjs [url]` (particles, preloader, mobile menu, reduced motion, no WebGL, no JS). They need `google-chrome` and `playwright-core`. Software-rendered GL numbers are not representative of real GPUs.
 
-## Deploy tonight
-
-### Recommended: deploy through the existing Netlify site
-
-1. Extract this ZIP.
-2. Open the `portfolio-redesign` folder in PowerShell.
-3. Run `npm install`, then `npm run build`.
-4. Confirm that a `dist` folder is created.
-5. Push the updated project files to the GitHub repository connected to your existing Netlify site (`Abhinay6699/abhi-portfolio`). If the site is not connected to GitHub yet, open Netlify → **Add new project** → **Import an existing project** → GitHub and select that repository.
-6. In Netlify, verify the build settings: **Build command:** `npm run build`; **Publish directory:** `dist`; **Node version:** `22`.
-7. Trigger **Deploy site**. Netlify will build and publish the new version. Keep the existing site/domain so `https://abhinay7.netlify.app` continues to work.
-
-### Quick manual deploy (without GitHub linking)
-
-After `npm run build`, open Netlify and use the site's **Deploys** page to upload the generated `dist` folder as a manual deploy. This publishes the build but does not automatically deploy future GitHub changes.
 
 ### Local checks before publishing
 
